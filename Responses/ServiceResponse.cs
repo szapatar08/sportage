@@ -6,12 +6,13 @@ public class ServiceResponse<T>
     public bool Success { get; set; }
     public string? Message { get; set; }
 
-    public ServiceResponse<T> Ok(T data)
+    public ServiceResponse<T> Ok(T data, string message)
     {
         return new ServiceResponse<T>()
         {
             Success = true,
             Data = data,
+            Message = message
         };
     }
     

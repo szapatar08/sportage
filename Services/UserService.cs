@@ -1,5 +1,6 @@
 using exam.Data;
 using exam.Interfaces;
+using exam.Models;
 using exam.Responses;
 using exam.ViewModels;
 using Microsoft.EntityFrameworkCore;
@@ -31,7 +32,7 @@ public class UserService : IUserService
                 });
             }
 
-            return new ServiceResponse<List<UserVm>>().Ok(data);
+            return new ServiceResponse<List<UserVm>>().Ok(data, "Users successfully retrieved");
         }
         catch (Exception)
         {
@@ -52,7 +53,7 @@ public class UserService : IUserService
                 PhoneNumber = user?.PhoneNumber
             };
 
-            return new ServiceResponse<UserVm>().Ok(data);
+            return new ServiceResponse<UserVm>().Ok(data, "User successfully retrieved");
         }
         catch (Exception)
         {
@@ -65,13 +66,14 @@ public class UserService : IUserService
         try
         {
             var duplicate = await _context.Users.FirstOrDefaultAsync(u => u.Id == user.Id);
-            if (duplicate != null)
+            if (duplicate == null)
             {
-                await _context.AddAsync(user);
+                await _context.Users.AddAsync(new User()
+                    { Id = user.Id, UserName = user.Name, Email = user.Email, PhoneNumber = user.PhoneNumber });
                 var res = await _context.SaveChangesAsync();
                 if (res > 0)
                 {
-                    return new ServiceResponse<UserVm>().Ok(user);
+                    return new ServiceResponse<UserVm>().Ok(user, "User successfully added");
                 }
             }
 
@@ -96,7 +98,7 @@ public class UserService : IUserService
                 var res = await _context.SaveChangesAsync();
                 if (res > 0)
                 {
-                    return new ServiceResponse<UserVm>().Ok(user);
+                    return new ServiceResponse<UserVm>().Ok(user, "User successfully updated");
                 }
             }
 
@@ -119,7 +121,7 @@ public class UserService : IUserService
                 var res = await _context.SaveChangesAsync();
                 if (res > 0)
                 {
-                    return new ServiceResponse<UserVm>().Ok(user);
+                    return new ServiceResponse<UserVm>().Ok(user, "User successfully deleted");
                 }
             }
 

@@ -1,4 +1,5 @@
 using exam.Interfaces;
+using exam.ViewModels;
 using Microsoft.AspNetCore.Mvc;
 
 namespace exam.Controllers;
@@ -13,7 +14,27 @@ public class UserController : Controller
 
     public async Task<IActionResult> Index()
     {
-        var users = await _userService.GetAllUsersAsync();
-        return View(users.Data);
+        var res = await _userService.GetAllUsersAsync();
+        return View(res.Data);
+    }
+
+    public async Task<IActionResult> Details(string id)
+    {
+        var res = await _userService.GetUserByIdAsync(id);
+        if (res.Data.Name == null) return NotFound();
+        return View(res.Data);
+    }
+
+    public IActionResult Create()
+    {
+        return View();
+    }
+
+    [HttpPost]
+    public async Task<IActionResult> Create(UserVm user)
+    {
+        var res = await _userService.AddUserAsync(user);
+        TempData["Message"] = res.Message;
+        return RedirectToAction("Index");
     }
 }

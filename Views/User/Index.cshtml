@@ -8,7 +8,7 @@
         <h2 class="fw-bold mb-0">@ViewData["Title"]</h2>
         <p class="text-muted">Manage all athletes and staff members registered in the system.</p>
     </div>
-    <a class="btn btn-primary shadow-sm">
+    <a class="btn btn-primary shadow-sm" asp-action="Create">
         <i class="bi bi-plus-lg"></i> + REGISTER NEW USER
     </a>
 </div>
@@ -23,7 +23,7 @@
 @if (!Model.Any())
 {
     <div class="alert alert-info text-center">
-        No loans registered yet.
+        No users registered yet.
     </div>
 }
 else
@@ -34,8 +34,6 @@ else
             <tr class="text-uppercase" style="font-size: 0.85rem; letter-spacing: 1px;">
                 <th scope="col" class="py-3">Full Name</th>
                 <th scope="col" class="py-3">Email Address</th>
-                <th scope="col" class="py-3">Role</th>
-                <th scope="col" class="py-3">Status</th>
                 <th scope="col" class="py-3 text-end">Management Options</th>
             </tr>
             </thead>
@@ -45,12 +43,12 @@ else
                     <tr>
                         <td>
                             <div class="fw-bold text-dark">@user.Name</div>
-                            <small class="text-muted">ID: #@user.Id</small>
+                            <small class="text-muted">ID: @user.Id</small>
                         </td>
                         <td>@user.Email</td>
                         <td class="text-end">
                             <div class="btn-group" role="group">
-                                <a href="#" class="btn btn-sm btn-outline-secondary">Details</a>
+                                <a class="btn btn-sm btn-outline-secondary" asp-action="Details" asp-route-id="@user.Id">Details</a>
                                 <a href="#" class="btn btn-sm btn-outline-primary">Edit</a>
                                 <a href="#" class="btn btn-sm btn-outline-danger">Delete</a>
                             </div>

@@ -1,0 +1,90 @@
+@{
+    ViewData["Title"] = "User Details";
+}
+@model exam.ViewModels.UserVm
+
+<div class="container py-4">
+    <div class="d-flex align-items-center mb-4">
+        <h2 class="fw-bold mb-0">@ViewData["Title"]</h2>
+    </div>
+
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="d-flex align-items-center p-4" style="background: white; border-bottom: 4px solid #003399; border-radius: 8px 8px 0 0;">
+                <div class="ms-4">
+                    <h3 class="fw-bold mb-1">@Model.Name</h3>
+                    <span class="badge bg-primary text-uppercase" style="letter-spacing: 1px;">User</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row g-4">
+        <div class="col-md-8">
+            <div class="row g-3">
+                <div class="col-sm-6">
+                    <label class="text-muted small fw-bold text-uppercase">Identification Document</label>
+                    <p class="fs-5 fw-semibold">ID-@Model.Id</p>
+                </div>
+                <div class="col-sm-6">
+                    <label class="text-muted small fw-bold text-uppercase">Email Address</label>
+                    <p class="fs-5 fw-semibold text-primary">@Model.Email</p>
+                </div>
+                <div class="col-sm-6">
+                    <label class="text-muted small fw-bold text-uppercase">Phone Number</label>
+                    <p class="fs-5 fw-semibold">@Model.PhoneNumber</p>
+                </div>
+            </div>
+
+            <hr class="my-4">
+
+            <!--<h5 class="fw-bold mb-3" style="color: var(--ucl-blue-dark);">RECENT ACTIVITY</h5>
+            <div class="list-group list-group-flush">
+                <div class="list-group-item bg-transparent px-0 d-flex justify-content-between align-items-center">
+                    <div>
+                        <div class="fw-bold">Main Stadium Reservation</div>
+                        <small class="text-muted">Booking ID: #BK-9920</small>
+                    </div>
+                    <span class="text-muted small">2 days ago</span>
+                </div>
+                <div class="list-group-item bg-transparent px-0 d-flex justify-content-between align-items-center">
+                    <div>
+                        <div class="fw-bold">Membership Renewal</div>
+                        <small class="text-muted">Payment successful</small>
+                    </div>
+                    <span class="text-muted small">1 week ago</span>
+                </div>
+            </div>-->
+        </div>
+
+        <div class="col-md-4">
+            <div class="p-4 bg-white rounded shadow-sm border">
+                <h6 class="fw-bold mb-3">ACCOUNT ACTIONS</h6>
+                <div class="d-grid gap-2">
+                    <a href="#" class="btn btn-outline-primary fw-bold">
+                        <i class="bi bi-pencil"></i> EDIT DATA
+                    </a>
+                    <a class="btn btn-outline-primary fw-bold" asp-action="Index">
+                        <i class="bi bi-pencil"></i> GO BACK
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    /* Details Page Enhancements */
+    label {
+        display: block;
+        margin-bottom: 2px;
+    }
+
+    p {
+        color: var(--ucl-blue-dark);
+    }
+
+    .list-group-item {
+        border-color: rgba(0,0,0,0.05);
+    }
+</style>
