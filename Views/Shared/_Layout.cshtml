@@ -1,47 +1,142 @@
 ﻿<!DOCTYPE html>
-<html lang="en">
+<html lang="es">
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>@ViewData["Title"] - exam</title>
-    <script type="importmap"></script>
+    <title>@ViewData["Title"] - Eventos Deportivos</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
     <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
-    <link rel="stylesheet" href="~/exam.styles.css" asp-append-version="true" />
+    <style>
+        :root {
+            --ucl-blue-dark: #001d4d;      /* Azul profundo */
+            --ucl-blue-medium: #003399;    /* Azul Champions */
+            --ucl-blue-light: #0055ff;     /* Azul acento */
+            --bg-neutral: #f8f9fa;         /* Fondo claro neutro */
+            --text-main: #333333;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-neutral);
+            color: var(--text-main);
+            margin: 0;
+            padding: 0;
+            min-height: 100vh;
+            position: relative;
+            /* Espacio para que el contenido no quede oculto tras nav y footer */
+            padding-top: 70px;
+            padding-bottom: 60px;
+        }
+
+        /* Navegación Superior Fija (Fixed) */
+        .navbar-custom {
+            background-color: var(--ucl-blue-dark);
+            padding: 0.8rem 0;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .navbar-brand {
+            color: #ffffff !important;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .nav-link {
+            color: rgba(255,255,255,0.8) !important;
+            font-weight: 600;
+            font-size: 0.9rem;
+            transition: all 0.3s ease;
+        }
+
+        .nav-link:hover {
+            color: #ffffff !important;
+            transform: translateY(-1px);
+        }
+
+        /* Contenedor Principal (Limpio, sin efectos de caja) */
+        .main-content {
+            padding-top: 2rem;
+            padding-bottom: 2rem;
+            /* Eliminamos bordes, sombras y fondos del contenedor */
+        }
+
+        /* Footer en la parte inferior (Absolute) */
+        .footer-custom {
+            position: absolute;
+            bottom: 0;
+            width: 100%;
+            height: 60px;
+            background-color: var(--ucl-blue-dark);
+            display: flex;
+            align-items: center;
+            color: #ffffff !important;
+            font-size: 0.85rem;
+            font-weight: 500;
+        }
+
+        /* Estilo para los títulos en el @RenderBody */
+        h1, h2, h3 {
+            color: var(--ucl-blue-dark);
+            font-weight: 800;
+        }
+
+        /* Botones estilo deportivo */
+        .btn-primary {
+            background-color: var(--ucl-blue-medium);
+            border: none;
+            border-radius: 4px;
+            font-weight: 600;
+        }
+
+        .btn-primary:hover {
+            background-color: var(--ucl-blue-dark);
+        }
+    </style>
 </head>
 <body>
     <header>
-        <nav class="navbar navbar-expand-sm navbar-toggleable-sm navbar-light bg-white border-bottom box-shadow mb-3">
-            <div class="container-fluid">
-                <a class="navbar-brand" asp-area="" asp-controller="Home" asp-action="Index">exam</a>
+        <nav class="navbar navbar-expand-sm navbar-custom fixed-top">
+            <div class="container">
+                <a class="navbar-brand" asp-area="" asp-controller="Home" asp-action="Index">
+                    SPORTAGE
+                </a>
                 <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target=".navbar-collapse" aria-controls="navbarSupportedContent"
                         aria-expanded="false" aria-label="Toggle navigation">
-                    <span class="navbar-toggler-icon"></span>
+                    <span class="navbar-toggler-icon" style="filter: brightness(0) invert(1);"></span>
                 </button>
-                <div class="navbar-collapse collapse d-sm-inline-flex justify-content-between">
-                    <ul class="navbar-nav flex-grow-1">
+                <div class="navbar-collapse collapse d-sm-inline-flex justify-content-end">
+                    <ul class="navbar-nav">
                         <li class="nav-item">
-                            <a class="nav-link text-dark" asp-area="" asp-controller="Home" asp-action="Index">Home</a>
+                            <a class="nav-link" asp-area="" asp-controller="Home" asp-action="Index">INICIO</a>
                         </li>
                         <li class="nav-item">
-                            <a class="nav-link text-dark" asp-area="" asp-controller="Home" asp-action="Privacy">Privacy</a>
+                            <a class="nav-link" asp-area="" asp-controller="User" asp-action="Index">USERS</a>
                         </li>
                     </ul>
                 </div>
             </div>
         </nav>
     </header>
+
     <div class="container">
-        <main role="main" class="pb-3">
+        <main role="main" class="main-content">
             @RenderBody()
         </main>
     </div>
 
-    <footer class="border-top footer text-muted">
+    <footer class="footer-custom">
         <div class="container">
-            &copy; 2026 - exam - <a asp-area="" asp-controller="Home" asp-action="Privacy">Privacy</a>
+            <div class="row">
+                <div class="col-6 text-start">
+                    &copy; 2026 - SPORTAGE
+                </div>
+            </div>
         </div>
     </footer>
+
     <script src="~/lib/jquery/dist/jquery.min.js"></script>
     <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
     <script src="~/js/site.js" asp-append-version="true"></script>

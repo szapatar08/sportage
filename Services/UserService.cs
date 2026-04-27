@@ -54,7 +54,7 @@ public class UserService : IUserService
 
             return new ServiceResponse<UserVm>().Ok(data);
         }
-        catch (Exception e)
+        catch (Exception)
         {
             return new ServiceResponse<UserVm>().Error("Error during getting user, please try again");
         }
@@ -77,7 +77,7 @@ public class UserService : IUserService
 
             return new ServiceResponse<UserVm>().Error("Error during adding user");
         }
-        catch (Exception e)
+        catch (Exception)
         {
             return new ServiceResponse<UserVm>().Error("Error during adding user");
         }
@@ -102,7 +102,7 @@ public class UserService : IUserService
 
             return new ServiceResponse<UserVm>().Error("Error during updating user");
         }
-        catch (Exception e)
+        catch (Exception)
         {
             return new ServiceResponse<UserVm>().Error("Error during updating user");
         }
@@ -125,7 +125,7 @@ public class UserService : IUserService
 
             return new ServiceResponse<UserVm>().Error("Error during deleting user");
         }
-        catch (Exception e)
+        catch (Exception)
         {
             return new ServiceResponse<UserVm>().Error("Error during deleting user");
         }

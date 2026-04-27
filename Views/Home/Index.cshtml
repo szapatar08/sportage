@@ -1,8 +1,76 @@
 ﻿@{
-    ViewData["Title"] = "Home Page";
+    ViewData["Title"] = "Sportage";
 }
 
-<div class="text-center">
-    <h1 class="display-4">Welcome</h1>
-    <p>Learn about <a href="https://learn.microsoft.com/aspnet/core">building Web apps with ASP.NET Core</a>.</p>
+<div class="py-5 mb-4">
+    <div class="row align-items-center">
+        <div class="col-lg-8">
+            <h1 class="display-4 fw-bold mb-3" style="color: var(--ucl-blue-dark);">
+                @ViewData["Title"]
+            </h1>
+            <p class="lead text-secondary" style="font-size: 1.25rem; max-width: 600px;">
+                We provide world-class sports infrastructure management. Our platform connects users with elite sporting spaces, ensuring every match feels like a final.
+            </p>
+        </div>
+    </div>
 </div>
+
+<hr class="my-5" style="opacity: 0.1;">
+
+<div class="row g-4 mb-5">
+    <div class="col-md-4">
+        <div class="card h-100 border-0 shadow-sm transition-hover" style="border-left: 4px solid var(--ucl-blue-medium) !important;">
+            <div class="card-body p-4">
+                <div class="mb-3 text-primary">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" fill="currentColor" class="bi bi-people-fill" viewBox="0 0 16 16">
+                      <path d="M7 14s-1 0-1-1 1-4 5-4 5 3 5 4-1 1-1 1H7Zm4-6a3 3 0 1 0 0-6 3 3 0 0 0 0 6Zm-5.784 6A2.238 2.238 0 0 1 5 13c0-1.355.68-2.75 1.936-3.72A6.325 6.325 0 0 0 5 9c-4 0-5 3-5 4s1 1 1 1h4.216ZM4.5 8a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5Z"/>
+                    </svg>
+                </div>
+                <h3 class="h4 fw-bold">Users</h3>
+                <p class="text-muted">Manage athlete profiles, memberships, and community access levels.</p>
+                <a asp-controller="Users" asp-action="Index" class="btn btn-outline-primary btn-sm fw-bold">MANAGE USERS</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="card h-100 border-0 shadow-sm transition-hover" style="border-left: 4px solid var(--ucl-blue-medium) !important;">
+            <div class="card-body p-4">
+                <div class="mb-3 text-primary">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" fill="currentColor" class="bi bi-geo-alt-fill" viewBox="0 0 16 16">
+                      <path d="M8 16s6-5.686 6-10A6 6 0 0 0 2 6c0 4.314 6 10 6 10zm0-7a3 3 0 1 1 0-6 3 3 0 0 1 0 6z"/>
+                    </svg>
+                </div>
+                <h3 class="h4 fw-bold">Spaces</h3>
+                <p class="text-muted">Explore and configure stadiums, courts, and specialized training facilities.</p>
+                <a asp-controller="Spaces" asp-action="Index" class="btn btn-outline-primary btn-sm fw-bold">VIEW SPACES</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="card h-100 border-0 shadow-sm transition-hover" style="border-left: 4px solid var(--ucl-blue-light) !important;">
+            <div class="card-body p-4">
+                <div class="mb-3 text-primary">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" fill="currentColor" class="bi bi-calendar-check-fill" viewBox="0 0 16 16">
+                      <path d="M4 .5a.5.5 0 0 0-1 0V1H2a2 2 0 0 0-2 2v1h16V3a2 2 0 0 0-2-2h-1V.5a.5.5 0 0 0-1 0V1H4V.5zM16 14V5H0v9a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2zm-5.146-5.146-3 3a.5.5 0 0 1-.708 0l-1.5-1.5a.5.5 0 0 1 .708-.708L7.5 10.793l2.646-2.647a.5.5 0 0 1 .708.708z"/>
+                    </svg>
+                </div>
+                <h3 class="h4 fw-bold">Bookings</h3>
+                <p class="text-muted">Schedule events, track reservations, and monitor venue availability live.</p>
+                <a asp-controller="Spaces" asp-action="Index" class="btn btn-outline-primary btn-sm fw-bold">GO TO RESERVATIONS</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    /* Efecto sutil para las tarjetas */
+    .transition-hover {
+        transition: transform 0.2s ease-in-out, box-shadow 0.2s ease-in-out;
+    }
+    .transition-hover:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 10px 20px rgba(0,0,0,0.08) !important;
+    }
+</style>

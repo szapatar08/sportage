@@ -1,49 +1,86 @@
 /* /Views/Shared/_Layout.cshtml.rz.scp.css */
-/* Please see documentation at https://learn.microsoft.com/aspnet/core/client-side/bundling-and-minification
-for details on configuring this project to bundle and minify static web assets. */
-
-a.navbar-brand[b-0nh85tukmr] {
-  white-space: normal;
-  text-align: center;
-  word-break: break-all;
+:root[b-0nh85tukmr] {
+  --ucl-blue-dark: #001d4d;      /* Azul profundo */
+  --ucl-blue-medium: #003399;    /* Azul Champions */
+  --ucl-blue-light: #0055ff;     /* Azul acento */
+  --bg-neutral: #f8f9fa;         /* Fondo claro neutro */
+  --text-main: #333333;
 }
 
-a[b-0nh85tukmr] {
-  color: #0077cc;
+body[b-0nh85tukmr] {
+  font-family: 'Inter', sans-serif;
+  background-color: var(--bg-neutral);
+  color: var(--text-main);
+  margin: 0;
+  padding: 0;
+  min-height: 100vh;
+  position: relative;
+  /* Espacio para que el contenido no quede oculto tras nav y footer */
+  padding-top: 70px;
+  padding-bottom: 60px;
 }
 
-.btn-primary[b-0nh85tukmr] {
-  color: #fff;
-  background-color: #1b6ec2;
-  border-color: #1861ac;
+/* Navegación Superior Fija (Fixed) */
+.navbar-custom[b-0nh85tukmr] {
+  background-color: var(--ucl-blue-dark);
+  padding: 0.8rem 0;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.1);
 }
 
-.nav-pills .nav-link.active[b-0nh85tukmr], .nav-pills .show > .nav-link[b-0nh85tukmr] {
-  color: #fff;
-  background-color: #1b6ec2;
-  border-color: #1861ac;
+.navbar-brand[b-0nh85tukmr] {
+  color: #ffffff !important;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 1px;
 }
 
-.border-top[b-0nh85tukmr] {
-  border-top: 1px solid #e5e5e5;
-}
-.border-bottom[b-0nh85tukmr] {
-  border-bottom: 1px solid #e5e5e5;
-}
-
-.box-shadow[b-0nh85tukmr] {
-  box-shadow: 0 .25rem .75rem rgba(0, 0, 0, .05);
+.nav-link[b-0nh85tukmr] {
+  color: rgba(255,255,255,0.8) !important;
+  font-weight: 600;
+  font-size: 0.9rem;
+  transition: all 0.3s ease;
 }
 
-button.accept-policy[b-0nh85tukmr] {
-  font-size: 1rem;
-  line-height: inherit;
+.nav-link:hover[b-0nh85tukmr] {
+  color: #ffffff !important;
+  transform: translateY(-1px);
 }
 
-.footer[b-0nh85tukmr] {
+/* Contenedor Principal (Limpio, sin efectos de caja) */
+.main-content[b-0nh85tukmr] {
+  padding-top: 2rem;
+  padding-bottom: 2rem;
+  /* Eliminamos bordes, sombras y fondos del contenedor */
+}
+
+/* Footer en la parte inferior (Absolute) */
+.footer-custom[b-0nh85tukmr] {
   position: absolute;
   bottom: 0;
   width: 100%;
-  white-space: nowrap;
-  line-height: 60px;
+  height: 60px;
+  background-color: var(--ucl-blue-dark);
+  display: flex;
+  align-items: center;
+  color: #ffffff !important;
+  font-size: 0.85rem;
+  font-weight: 500;
+}
+
+/* Estilo para los títulos en el @RenderBody */
+h1[b-0nh85tukmr], h2[b-0nh85tukmr], h3[b-0nh85tukmr] {
+  color: var(--ucl-blue-dark);
+  font-weight: 800;
+}
+
+/* Botones estilo deportivo */
+.btn-primary[b-0nh85tukmr] {
+  background-color: var(--ucl-blue-medium);
+  border: none;
+  border-radius: 4px;
+  font-weight: 600;
+}
+
+.btn-primary:hover[b-0nh85tukmr] {
+  background-color: var(--ucl-blue-dark);
 }

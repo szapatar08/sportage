@@ -18,9 +18,7 @@
 /home/szapatar/project/exam/obj/Debug/net10.0/rjimswa.dswa.cache.json
 /home/szapatar/project/exam/obj/Debug/net10.0/rjsmrazor.dswa.cache.json
 /home/szapatar/project/exam/obj/Debug/net10.0/rjsmcshtml.dswa.cache.json
-/home/szapatar/project/exam/obj/Debug/net10.0/scopedcss/Views/Shared/_Layout.cshtml.rz.scp.css
 /home/szapatar/project/exam/obj/Debug/net10.0/scopedcss/bundle/exam.styles.css
-/home/szapatar/project/exam/obj/Debug/net10.0/scopedcss/projectbundle/exam.bundle.scp.css
 /home/szapatar/project/exam/obj/Debug/net10.0/compressed/2blaiuhm1e-{0}-lugek5hnai-lugek5hnai.gz
 /home/szapatar/project/exam/obj/Debug/net10.0/compressed/rml0gj55jz-{0}-61n19gt1b8-61n19gt1b8.gz
 /home/szapatar/project/exam/obj/Debug/net10.0/compressed/gxkaf7azx3-{0}-fr7q2aak1r-fr7q2aak1r.gz
@@ -83,8 +81,6 @@
 /home/szapatar/project/exam/obj/Debug/net10.0/compressed/wsz337ileg-{0}-muycvpuwrr-muycvpuwrr.gz
 /home/szapatar/project/exam/obj/Debug/net10.0/compressed/27kptoiqtz-{0}-87fc7y1x7t-87fc7y1x7t.gz
 /home/szapatar/project/exam/obj/Debug/net10.0/compressed/epg3uepyxn-{0}-jfsiqqwiad-jfsiqqwiad.gz
-/home/szapatar/project/exam/obj/Debug/net10.0/compressed/f6106lpozz-{0}-qwtg6qddag-qwtg6qddag.gz
-/home/szapatar/project/exam/obj/Debug/net10.0/compressed/bq8wyz9ijy-{0}-qwtg6qddag-qwtg6qddag.gz
 /home/szapatar/project/exam/obj/Debug/net10.0/staticwebassets.build.json
 /home/szapatar/project/exam/obj/Debug/net10.0/staticwebassets.build.json.cache
 /home/szapatar/project/exam/obj/Debug/net10.0/staticwebassets.development.json
@@ -95,8 +91,6 @@
 /home/szapatar/project/exam/obj/Debug/net10.0/exam.pdb
 /home/szapatar/project/exam/obj/Debug/net10.0/exam.genruntimeconfig.cache
 /home/szapatar/project/exam/obj/Debug/net10.0/ref/exam.dll
-/home/szapatar/project/exam/bin/Debug/net10.0/AutoMapper.dll
-/home/szapatar/project/exam/bin/Debug/net10.0/AutoMapper.Extensions.Microsoft.DependencyInjection.dll
 /home/szapatar/project/exam/bin/Debug/net10.0/BouncyCastle.Cryptography.dll
 /home/szapatar/project/exam/bin/Debug/net10.0/Humanizer.dll
 /home/szapatar/project/exam/bin/Debug/net10.0/MailKit.dll
