@@ -110,18 +110,18 @@ public class UserService : IUserService
         }
     }
 
-    public async Task<ServiceResponse<UserVm>> DeleteUserAsync(UserVm user)
+    public async Task<ServiceResponse<UserVm>> DeleteUserAsync(string id)
     {
         try
         {
-            var u = await _context.Users.FirstOrDefaultAsync(u => u.Id == user.Id);
+            var u = await _context.Users.FirstOrDefaultAsync(u => u.Id == id);
             if (u != null)
             {
                 _context.Users.Remove(u);
                 var res = await _context.SaveChangesAsync();
                 if (res > 0)
                 {
-                    return new ServiceResponse<UserVm>().Ok(user, "User successfully deleted");
+                    return new ServiceResponse<UserVm>().Ok(null, "User successfully deleted");
                 }
             }
 

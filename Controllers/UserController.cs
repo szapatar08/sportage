@@ -21,7 +21,7 @@ public class UserController : Controller
     public async Task<IActionResult> Details(string id)
     {
         var res = await _userService.GetUserByIdAsync(id);
-        if (res.Data.Name == null) return NotFound();
+        if (res.Data?.Name == null) return NotFound();
         return View(res.Data);
     }
 
@@ -41,7 +41,7 @@ public class UserController : Controller
     public async Task<IActionResult> Edit(string id)
     {
         var res = await _userService.GetUserByIdAsync(id);
-        if (res.Data.Name == null) return NotFound();
+        if (res.Data?.Name == null) return NotFound();
         return View(res.Data);
     }
     
@@ -49,6 +49,21 @@ public class UserController : Controller
     public async Task<IActionResult> Edit(UserVm user)
     {
         var res = await _userService.UpdateUserAsync(user);
+        TempData["Message"] = res.Message;
+        return RedirectToAction("Index");
+    }
+    
+    public async Task<IActionResult> Delete(string id)
+    {
+        var res = await _userService.GetUserByIdAsync(id);
+        if (res.Data?.Name == null) return NotFound();
+        return View(res.Data);
+    }
+    
+    [HttpPost]
+    public async Task<IActionResult> DeleteConfirmation(string id)
+    {
+        var res = await _userService.DeleteUserAsync(id);
         TempData["Message"] = res.Message;
         return RedirectToAction("Index");
     }

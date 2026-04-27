@@ -1,13 +1,13 @@
-using exam.Models;
 using exam.Responses;
+using exam.ViewModels;
 
 namespace exam.Interfaces;
 
 public interface ISpaceService
 {
-    Task<ServiceResponse<List<SportSpace>>> GetAllSpacesAsync();
-    Task<ServiceResponse<SportSpace>> GetSpaceByIdAsync(string userId);
-    Task<ServiceResponse<SportSpace>> AddSpaceAsync(SportSpace space);
-    Task<ServiceResponse<SportSpace>> UpdateSpaceAsync(SportSpace space);
-    Task<ServiceResponse<SportSpace>> DeleteSpaceAsync(SportSpace space);
+    Task<ServiceResponse<List<SpaceVm>>> GetAllSpacesAsync();
+    Task<ServiceResponse<SpaceVm>> GetSpaceByIdAsync(int id);
+    Task<ServiceResponse<SpaceVm>> AddSpaceAsync(SpaceVm space);
+    Task<ServiceResponse<SpaceVm>> UpdateSpaceAsync(SpaceVm space);
+    Task<ServiceResponse<SpaceVm>> DeleteSpaceAsync(int id);
 }

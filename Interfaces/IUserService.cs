@@ -9,5 +9,5 @@ public interface IUserService
     Task<ServiceResponse<UserVm>> GetUserByIdAsync(string userId);
     Task<ServiceResponse<UserVm>> AddUserAsync(UserVm user);
     Task<ServiceResponse<UserVm>> UpdateUserAsync(UserVm user);
-    Task<ServiceResponse<UserVm>> DeleteUserAsync(UserVm user);
+    Task<ServiceResponse<UserVm>> DeleteUserAsync(string id);
 }
