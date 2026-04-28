@@ -1,7 +1,7 @@
 @{
-    ViewData["Title"] = "Edit New Space";
+    ViewData["Title"] = "Edit New User";
 }
-@model exam.ViewModels.SpaceVm
+@model exam.ViewModels.UserVm
 
 <div class="container py-4">
     <div class="row mb-4">
@@ -19,31 +19,31 @@
                 <input type="hidden" value="@Model.Id"/>
 
                 <div class="mb-4">
-                    <label for="idDocument" class="form-label fw-bold small text-uppercase">Space Name</label>
+                    <label for="fullName" class="form-label fw-bold small text-uppercase">Full Name</label>
                     <div class="input-group has-validation">
-                        <input type="text" class="form-control border-start-0" id="idDocument" asp-for="Name" placeholder="e.g. Atanasio Girardot" value="@Model.Name" required>
+                        <input type="text" class="form-control border-start-0" id="fullName" asp-for="Name" placeholder="e.g. Kylian Mbappé" value="@Model.Name" required>
                         <div class="invalid-feedback">
-                            Please provide a valid space name.
+                            Full name is required.
                         </div>
                     </div>
                 </div>
 
                 <div class="mb-4">
-                    <label for="fullName" class="form-label fw-bold small text-uppercase">Space Type</label>
+                    <label for="phoneNumber" class="form-label fw-bold small text-uppercase">Phone Number</label>
                     <div class="input-group has-validation">
-                        <input type="text" class="form-control border-start-0" id="fullName" asp-for="Type" placeholder="e.g. Soccer" value="@Model.Type" required>
+                        <input type="number" class="form-control border-start-0" id="phoneNumber" asp-for="PhoneNumber" placeholder="e.g. 300654132" value="@Model.PhoneNumber" required>
                         <div class="invalid-feedback">
-                            Type is required.
+                            A contact number is necessary.
                         </div>
                     </div>
                 </div>
 
                 <div class="mb-4">
-                    <label for="phoneNumber" class="form-label fw-bold small text-uppercase">Space Capacity</label>
+                    <label for="email" class="form-label fw-bold small text-uppercase">Email Address</label>
                     <div class="input-group has-validation">
-                        <input type="number" class="form-control border-start-0" id="phoneNumber" asp-for="Capacity" placeholder="e.g. 5" value="@Model.Capacity" required>
+                        <input type="email" class="form-control border-start-0" id="email" asp-for="Email" placeholder="name@example.com" value="@Model.Email" required>
                         <div class="invalid-feedback">
-                            A capacity is necessary.
+                            Please enter a valid email address.
                         </div>
                     </div>
                 </div>
