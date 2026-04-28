@@ -51,14 +51,21 @@ public class ReservationController : Controller
     public async Task<IActionResult> Edit(int id)
     {
         var res = await _reservationService.GetReservationsById(id);
+        var users = await _userService.GetAllUsersAsync();
+        var space = await _spaceService.GetAllSpacesAsync();
         if (res.Data?.StartTime == null) return NotFound();
-        return View(res.Data);
+        return View(new CreateReservationVm()
+        {
+            Spaces = space.Data,
+            Users = users.Data,
+            Reservation = res.Data
+        });
     }
     
     [HttpPost]
-    public async Task<IActionResult> Edit(ReservationVm reservationVm)
+    public async Task<IActionResult> Edit(CreateReservationVm vm)
     {
-        var res = await _reservationService.UpdateReservationAsync(reservationVm);
+        var res = await _reservationService.UpdateReservationAsync(vm.Reservation);
         TempData["Message"] = res.Message;
         return RedirectToAction("Index");
     }

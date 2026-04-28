@@ -1,56 +1,93 @@
 @{
-    ViewData["Title"] = "Edit New Space";
+    ViewData["Title"] = "Create New Booking";
 }
-@model exam.ViewModels.SpaceVm
+@model exam.ViewModels.CreateReservationVm
 
 <div class="container py-4">
     <div class="row mb-4">
         <div class="col-md-8 mx-auto text-center">
             <h2 class="fw-bold" style="color: var(--ucl-blue-dark);">
-                @ViewData["Title"]
+                SCHEDULE <span style="color: var(--ucl-blue-light);">RESERVATION</span>
             </h2>
-            <p class="text-muted">Please fill in all fields to edit a new member in the sports system.</p>
+            <p class="text-muted">Select the user and the space to formalize the reservation.</p>
         </div>
     </div>
 
     <div class="row">
         <div class="col-md-6 mx-auto">
-            <form class="needs-validation" novalidate id="registrationForm" asp-action="Edit" method="post">
-                <input type="hidden" asp-for="Id" value="@Model.Id"/>
-
+            <form class="needs-validation" novalidate id="bookingForm" asp-action="Edit" method="post">
+                
                 <div class="mb-4">
-                    <label for="idDocument" class="form-label fw-bold small text-uppercase">Space Name</label>
+                    <label asp-for="@Model.Reservation.UserId" class="form-label fw-bold small text-uppercase">Assign to user</label>
                     <div class="input-group has-validation">
-                        <input type="text" class="form-control border-start-0" id="idDocument" asp-for="Name" placeholder="e.g. Atanasio Girardot" value="@Model.Name" required>
-                        <div class="invalid-feedback">
-                            Please provide a valid space name.
-                        </div>
+                        <select class="form-select" asp-for="Reservation.UserId" required>
+                            <option value="" disabled>Choose an user...</option>
+                            @foreach (var user in Model.Users)
+                            {
+                                if (user.Id == Model.Reservation.UserId)
+                                {
+                                    <option value="@user.Id" selected>@user.Name</option>
+                                }
+                                else
+                                {
+                                    <option value="@user.Id">@user.Name</option>
+                                }
+                            }
+                        </select>
+                        <div class="invalid-feedback">Please select a user.</div>
                     </div>
                 </div>
 
                 <div class="mb-4">
-                    <label for="fullName" class="form-label fw-bold small text-uppercase">Space Type</label>
+                    <label asp-for="@Model.Reservation.SpaceId" class="form-label fw-bold small text-uppercase">Select Venue (Space)</label>
                     <div class="input-group has-validation">
-                        <input type="text" class="form-control border-start-0" id="fullName" asp-for="Type" placeholder="e.g. Soccer" value="@Model.Type" required>
-                        <div class="invalid-feedback">
-                            Type is required.
-                        </div>
+                        <select class="form-select" asp-for="Reservation.SpaceId" required>
+                            <option value="" disabled>Choose a space...</option>
+                            @foreach (var space in Model.Spaces)
+                            {
+                                if (space.Id == Model.Reservation.SpaceId)
+                                {
+                                    <option value="@space.Id" selected>@space.Name</option>
+                                }
+                                else
+                                {
+                                    <option value="@space.Id">@space.Name</option>
+                                }
+                            }
+                        </select>
+                        <div class="invalid-feedback">Please select a sports space.</div>
                     </div>
                 </div>
 
                 <div class="mb-4">
-                    <label for="phoneNumber" class="form-label fw-bold small text-uppercase">Space Capacity</label>
+                    <label asp-for="@Model.Reservation.Date" class="form-label fw-bold small text-uppercase">Event Date</label>
                     <div class="input-group has-validation">
-                        <input type="number" class="form-control border-start-0" id="phoneNumber" asp-for="Capacity" placeholder="e.g. 5" value="@Model.Capacity" required>
-                        <div class="invalid-feedback">
-                            A capacity is necessary.
+                        <input type="date" class="form-control" asp-for="Reservation.Date" value="@Model.Reservation.Date" required>
+                        <div class="invalid-feedback">A valid date is required.</div>
+                    </div>
+                </div>
+                
+                <div class="row">
+                    <div class="col-md-6 mb-4">
+                        <label asp-for="@Model.Reservation.StartTime" class="form-label fw-bold small text-uppercase">Start Time</label>
+                        <div class="input-group has-validation">
+                            <input type="time" class="form-control" asp-for="Reservation.StartTime" value="@Model.Reservation.StartTime" required>
+                            <div class="invalid-feedback">A valid start time is required.</div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-6 mb-4">
+                        <label asp-for="@Model.Reservation.EndTime" class="form-label fw-bold small text-uppercase">End Time</label>
+                        <div class="input-group has-validation">
+                            <input type="time" class="form-control" asp-for="Reservation.EndTime" value="@Model.Reservation.EndTime" required>
+                            <div class="invalid-feedback">A valid end time is required.</div>
                         </div>
                     </div>
                 </div>
 
                 <div class="d-grid gap-2 mt-5">
                     <button class="btn btn-primary btn-lg fw-bold shadow-sm" type="submit">
-                        SUBMIT
+                        CONFIRM RESERVATION
                     </button>
                     <a asp-action="Index" class="btn btn-link text-decoration-none text-muted fw-bold small">
                         CANCEL AND GO BACK
@@ -63,22 +100,25 @@
 </div>
 
 <style>
-    /* Styling to match the clean neutral theme */
-    .form-control {
+    /* Mantenemos tus estilos consistentes */
+    .form-control, .form-select {
         padding: 0.75rem 1rem;
         border: 1px solid #dee2e6;
         background-color: #ffffff;
         color: var(--ucl-blue-dark);
+        border-radius: 0 4px 4px 0; /* Suaviza el borde derecho */
     }
 
-    .form-control:focus {
+    .form-select:focus, .form-control:focus {
         border-color: var(--ucl-blue-light);
         box-shadow: 0 0 0 0.25rem rgba(0, 85, 255, 0.1);
     }
 
     .input-group-text {
         color: var(--ucl-blue-light);
+        background-color: #ffffff;
         border: 1px solid #dee2e6;
+        border-right: none;
     }
 
     .btn-primary {
@@ -86,29 +126,37 @@
         border: none;
         padding: 1rem;
         letter-spacing: 1px;
+        transition: all 0.3s ease;
     }
 
     .btn-primary:hover {
         background-color: var(--ucl-blue-dark);
         transform: translateY(-1px);
     }
+    
+    input[type="time"].form-control {
+        font-family: 'Inter', sans-serif;
+        font-weight: 600;
+        color: var(--ucl-blue-dark);
+    }
+    
+    .input-group-text i {
+        font-size: 1.1rem;
+    }
 </style>
 
 <script>
-    // Bootstrap Client-Side Validation Logic
     (function () {
         'use strict'
         var forms = document.querySelectorAll('.needs-validation')
-
-        Array.prototype.slice.call(forms)
-            .forEach(function (form) {
-                form.addEventListener('submit', function (event) {
-                    if (!form.checkValidity()) {
-                        event.preventDefault()
-                        event.stopPropagation()
-                    }
-                    form.classList.add('was-validated')
-                }, false)
-            })
+        Array.prototype.slice.call(forms).forEach(function (form) {
+            form.addEventListener('submit', function (event) {
+                if (!form.checkValidity()) {
+                    event.preventDefault()
+                    event.stopPropagation()
+                }
+                form.classList.add('was-validated')
+            }, false)
+        })
     })()
 </script>
