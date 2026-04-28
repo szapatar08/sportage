@@ -94,7 +94,7 @@ public class SpaceService : ISpaceService
     {
         try
         {
-            var u = await _context.SportSpaces.FirstOrDefaultAsync(e => e.Id == space.Id && e.Name != space.Name);
+            var u = await _context.SportSpaces.FirstOrDefaultAsync(e => e.Id == space.Id);
             if (u != null && space.Capacity > 0)
             {
                 u.Name = space.Name;
