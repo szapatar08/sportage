@@ -7,9 +7,13 @@ namespace exam.Controllers;
 public class ReservationController : Controller
 {
     private readonly IReservationService _reservationService;
-    public ReservationController(IReservationService reservationService)
+    private readonly ISpaceService _spaceService;
+    private readonly IUserService _userService;
+    public ReservationController(IReservationService reservationService,  ISpaceService spaceService, IUserService userService)
     {
         _reservationService = reservationService;
+        _spaceService = spaceService;
+        _userService = userService;
     }
     
     public async Task<IActionResult> Index()

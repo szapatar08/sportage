@@ -1,15 +1,15 @@
 @{
-    ViewData["Title"] = "Users Management";
+    ViewData["Title"] = "Reservations Management";
 }
-@model List<exam.ViewModels.SpaceVm>
+@model List<exam.ViewModels.ReservationVm>
 
 <div class="d-flex justify-content-between align-items-center mb-4">
     <div>
         <h2 class="fw-bold mb-0">@ViewData["Title"]</h2>
-        <p class="text-muted">Manage all spaces registered in the system.</p>
+        <p class="text-muted">Manage all reservations registered in the system.</p>
     </div>
     <a class="btn btn-primary shadow-sm" asp-action="Create">
-        <i class="bi bi-plus-lg"></i> + REGISTER NEW SPACE
+        <i class="bi bi-plus-lg"></i> + REGISTER NEW RESERVATION
     </a>
 </div>
 
@@ -23,7 +23,7 @@
 @if (!Model.Any())
 {
     <div class="alert alert-info text-center">
-        No spaces registered yet.
+        No reservations registered yet.
     </div>
 }
 else
@@ -32,27 +32,34 @@ else
         <table class="table table-hover align-middle" style="background-color: transparent;">
             <thead style="border-bottom: 2px solid var(--ucl-blue-dark);">
             <tr class="text-uppercase" style="font-size: 0.85rem; letter-spacing: 1px;">
-                <th scope="col" class="py-3">Name</th>
-                <th scope="col" class="py-3">Capacity</th>
-                <th scope="col" class="py-3">Type</th>
+                <th scope="col" class="py-3">User Name</th>
+                <th scope="col" class="py-3">Space Name</th>
+                <th scope="col" class="py-3">Time</th>
                 <th scope="col" class="py-3 text-end">Management Options</th>
             </tr>
             </thead>
             <tbody class="border-0">
-                @foreach (var space in Model)
+                @foreach (var reservation in Model)
                 {
                     <tr>
                         <td>
-                            <div class="fw-bold text-dark">@space.Name</div>
-                            <small class="text-muted">ID: @space.Id</small>
+                            <div class="fw-bold text-dark">@reservation.UserName</div>
+                            <small class="text-muted">ID: @reservation.UserId</small>
                         </td>
-                        <td>@space.Capacity</td>
-                        <td>@space.Type</td>
+                        <td>
+                            <div class="fw-bold text-dark">@reservation.SpaceName</div>
+                            <small class="text-muted">ID: @reservation.SpaceId</small>
+                        </td>
+                        <td>
+                            <div class="fw-bold text-dark">@reservation.Date</div>
+                            <small class="text-muted">Start: @reservation.StartTime</small>
+                            <small class="text-muted">Start: @reservation.EndTime</small>
+                        </td>
                         <td class="text-end">
                             <div class="btn-group" role="group">
-                                <a class="btn btn-sm btn-outline-secondary" asp-action="Details" asp-route-id="@space.Id">Details</a>
-                                <a class="btn btn-sm btn-outline-primary" asp-action="Edit" asp-route-id="@space.Id">Edit</a>
-                                <a class="btn btn-sm btn-outline-danger" asp-action="Delete" asp-route-id="@space.Id">Delete</a>
+                                <a class="btn btn-sm btn-outline-secondary" asp-action="Details" asp-route-id="@reservation.Id">Details</a>
+                                <a class="btn btn-sm btn-outline-primary" asp-action="Edit" asp-route-id="@reservation.Id">Edit</a>
+                                <a class="btn btn-sm btn-outline-danger" asp-action="Delete" asp-route-id="@reservation.Id">Delete</a>
                             </div>
                         </td>
                     </tr>

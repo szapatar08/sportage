@@ -1,7 +1,7 @@
 @{
-    ViewData["Title"] = "Space Details";
+    ViewData["Title"] = "Reservation Details";
 }
-@model exam.ViewModels.SpaceVm
+@model exam.ViewModels.ReservationVm
 
 <div class="container py-4">
     <div class="d-flex align-items-center mb-4">
@@ -12,7 +12,7 @@
         <div class="col-12">
             <div class="d-flex align-items-center p-4" style="background: white; border-bottom: 4px solid #003399; border-radius: 8px 8px 0 0;">
                 <div class="ms-4">
-                    <h3 class="fw-bold mb-1">@Model.Name</h3>
+                    <h3 class="fw-bold mb-1">@Model.UserName - @Model.UserId</h3>
                     <span class="badge bg-primary text-uppercase" style="letter-spacing: 1px;">User</span>
                 </div>
             </div>
@@ -23,38 +23,20 @@
         <div class="col-md-8">
             <div class="row g-3">
                 <div class="col-sm-6">
-                    <label class="text-muted small fw-bold text-uppercase">ID</label>
-                    <p class="fs-5 fw-semibold">ID-@Model.Id</p>
+                    <label class="text-muted small fw-bold text-uppercase">Space</label>
+                    <p class="fs-5 fw-semibold">@Model.SpaceName - @Model.SpaceId</p>
                 </div>
                 <div class="col-sm-6">
-                    <label class="text-muted small fw-bold text-uppercase">Capacity</label>
-                    <p class="fs-5 fw-semibold text-primary">@Model.Capacity</p>
+                    <label class="text-muted small fw-bold text-uppercase">Date</label>
+                    <p class="fs-5 fw-semibold text-primary">@Model.Date</p>
                 </div>
                 <div class="col-sm-6">
-                    <label class="text-muted small fw-bold text-uppercase">Type</label>
-                    <p class="fs-5 fw-semibold">@Model.Type</p>
+                    <label class="text-muted small fw-bold text-uppercase">Time</label>
+                    <p class="fs-5 fw-semibold">@Model.StartTime - @Model.EndTime</p>
                 </div>
             </div>
 
             <hr class="my-4">
-
-            <!--<h5 class="fw-bold mb-3" style="color: var(--ucl-blue-dark);">RECENT ACTIVITY</h5>
-            <div class="list-group list-group-flush">
-                <div class="list-group-item bg-transparent px-0 d-flex justify-content-between align-items-center">
-                    <div>
-                        <div class="fw-bold">Main Stadium Reservation</div>
-                        <small class="text-muted">Booking ID: #BK-9920</small>
-                    </div>
-                    <span class="text-muted small">2 days ago</span>
-                </div>
-                <div class="list-group-item bg-transparent px-0 d-flex justify-content-between align-items-center">
-                    <div>
-                        <div class="fw-bold">Membership Renewal</div>
-                        <small class="text-muted">Payment successful</small>
-                    </div>
-                    <span class="text-muted small">1 week ago</span>
-                </div>
-            </div>-->
         </div>
 
         <div class="col-md-4">
