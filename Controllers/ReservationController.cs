@@ -22,18 +22,6 @@ public class ReservationController : Controller
         return View(res.Data);
     }
     
-    public async Task<IActionResult> Index(string userId)
-    {
-        var res = await _reservationService.GetReservationsByUser(userId);
-        return View(res.Data);
-    }
-    
-    public async Task<IActionResult> Index(int id)
-    {
-        var res = await _reservationService.GetReservationsBySpace(id);
-        return View(res.Data);
-    }
-    
     public async Task<IActionResult> Details(int id)
     {
         var res = await _reservationService.GetReservationsById(id);
@@ -41,15 +29,21 @@ public class ReservationController : Controller
         return View(res.Data);
     }
     
-    public IActionResult Create()
+    public async Task<IActionResult> Create()
     {
-        return View();
+        var users = await _userService.GetAllUsersAsync();
+        var space = await _spaceService.GetAllSpacesAsync();
+        return View(new CreateReservationVm()
+        {
+            Spaces = space.Data,
+            Users = users.Data
+        });
     }
     
     [HttpPost]
-    public async Task<IActionResult> Create(ReservationVm reservationVm)
+    public async Task<IActionResult> Create(CreateReservationVm vm)
     {
-        var res = await _reservationService.CreateReservationAsync(reservationVm);
+        var res = await _reservationService.CreateReservationAsync(vm.Reservation);
         TempData["Message"] = res.Message;
         return RedirectToAction("Index");
     }

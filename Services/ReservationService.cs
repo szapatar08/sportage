@@ -1,9 +1,11 @@
+using System.Runtime.InteropServices.JavaScript;
 using exam.Data;
 using exam.Interfaces;
 using exam.Models;
 using exam.Responses;
 using exam.ViewModels;
 using Microsoft.EntityFrameworkCore;
+using Pomelo.EntityFrameworkCore.MySql.Query.ExpressionVisitors.Internal;
 
 namespace exam.Services;
 
@@ -53,7 +55,7 @@ public class ReservationService : IReservationService
             var reservation = await _context.Reservations
                 .Include(x => x.User)
                 .Include(x => x.Space)
-                .FirstOrDefaultAsync(x => x.SpaceId == id);
+                .FirstOrDefaultAsync(x => x.Id == id);
             
             ReservationVm data = new ReservationVm()
             {
@@ -73,81 +75,18 @@ public class ReservationService : IReservationService
         }
     }
 
-    public async Task<ServiceResponse<List<ReservationVm>>> GetReservationsByUser(string userId)
-    {
-        try
-        {
-            var reservations = await _context.Reservations
-                .Where(x => x.UserId == userId)
-                .Include(x => x.User)
-                .Include(x => x.Space)
-                .ToListAsync();
-            List<ReservationVm> data = new List<ReservationVm>();
-
-            foreach (var reservation in reservations)
-            {
-                data.Add(new ReservationVm()
-                {
-                    Id = reservation.Id,
-                    Date = reservation.Date,
-                    StartTime = reservation.StartTime,
-                    EndTime = reservation.EndTime,
-                    UserName = reservation.User?.UserName,
-                    SpaceName = reservation.Space?.Name,
-                });
-            }
-
-            return new ServiceResponse<List<ReservationVm>>().Ok(data, "Reservations successfully retrieved");
-        }
-        catch (Exception)
-        {
-            return new ServiceResponse<List<ReservationVm>>().Error("Error during getting all Reservations, please try again");
-        }
-    }
-
-    public async Task<ServiceResponse<List<ReservationVm>>> GetReservationsBySpace(int spaceId)
-    {
-        try
-        {
-            var reservations = await _context.Reservations
-                .Where(x => x.SpaceId == spaceId)
-                .Include(x => x.User)
-                .Include(x => x.Space)
-                .ToListAsync();
-            List<ReservationVm> data = new List<ReservationVm>();
-
-            foreach (var reservation in reservations)
-            {
-                data.Add(new ReservationVm()
-                {
-                    Id = reservation.Id,
-                    Date = reservation.Date,
-                    StartTime = reservation.StartTime,
-                    EndTime = reservation.EndTime,
-                    UserName = reservation.User?.UserName,
-                    SpaceName = reservation.Space?.Name,
-                });
-            }
-
-            return new ServiceResponse<List<ReservationVm>>().Ok(data, "Reservations successfully retrieved");
-        }
-        catch (Exception)
-        {
-            return new ServiceResponse<List<ReservationVm>>().Error("Error during getting all Reservations, please try again");
-        }
-    }
-
     public async Task<ServiceResponse<ReservationVm>> CreateReservationAsync(ReservationVm reservation)
     {
-        try
-        {
+        /*try
+        {*/
+        Console.WriteLine($"{reservation.StartTime}, {reservation.EndTime}, {reservation.Date}");
             var conflict = await _context.Reservations.AnyAsync(r =>
                 r.SpaceId == reservation.SpaceId &&
                 r.Date == reservation.Date &&
                 r.StartTime < reservation.EndTime &&
                 r.EndTime > reservation.StartTime
             );
-            if (!conflict && reservation.StartTime < reservation.EndTime)
+            if (!conflict && reservation.StartTime < reservation.EndTime && reservation.Date >= DateOnly.FromDateTime(DateTime.UtcNow))
             {
                 await _context.Reservations.AddAsync(new Reservation()
                 {
@@ -166,11 +105,11 @@ public class ReservationService : IReservationService
             }
 
             return new ServiceResponse<ReservationVm>().Error("Error during adding Reservations");
-        }
+        /*}
         catch (Exception)
         {
             return new ServiceResponse<ReservationVm>().Error("Error during adding Reservations");
-        }
+        }*/
     }
 
     public async Task<ServiceResponse<ReservationVm>> UpdateReservationAsync(ReservationVm reservation)
