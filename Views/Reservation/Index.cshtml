@@ -1,0 +1,91 @@
+@{
+    ViewData["Title"] = "Users Management";
+}
+@model List<exam.ViewModels.SpaceVm>
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+        <h2 class="fw-bold mb-0">@ViewData["Title"]</h2>
+        <p class="text-muted">Manage all spaces registered in the system.</p>
+    </div>
+    <a class="btn btn-primary shadow-sm" asp-action="Create">
+        <i class="bi bi-plus-lg"></i> + REGISTER NEW SPACE
+    </a>
+</div>
+
+@if (TempData["Message"] != null)
+{
+    <div class="alert alert-info text-center">
+        @TempData["Message"]
+    </div>
+}
+
+@if (!Model.Any())
+{
+    <div class="alert alert-info text-center">
+        No spaces registered yet.
+    </div>
+}
+else
+{
+    <div class="table-responsive">
+        <table class="table table-hover align-middle" style="background-color: transparent;">
+            <thead style="border-bottom: 2px solid var(--ucl-blue-dark);">
+            <tr class="text-uppercase" style="font-size: 0.85rem; letter-spacing: 1px;">
+                <th scope="col" class="py-3">Name</th>
+                <th scope="col" class="py-3">Capacity</th>
+                <th scope="col" class="py-3">Type</th>
+                <th scope="col" class="py-3 text-end">Management Options</th>
+            </tr>
+            </thead>
+            <tbody class="border-0">
+                @foreach (var space in Model)
+                {
+                    <tr>
+                        <td>
+                            <div class="fw-bold text-dark">@space.Name</div>
+                            <small class="text-muted">ID: @space.Id</small>
+                        </td>
+                        <td>@space.Capacity</td>
+                        <td>@space.Type</td>
+                        <td class="text-end">
+                            <div class="btn-group" role="group">
+                                <a class="btn btn-sm btn-outline-secondary" asp-action="Details" asp-route-id="@space.Id">Details</a>
+                                <a class="btn btn-sm btn-outline-primary" asp-action="Edit" asp-route-id="@space.Id">Edit</a>
+                                <a class="btn btn-sm btn-outline-danger" asp-action="Delete" asp-route-id="@space.Id">Delete</a>
+                            </div>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+}
+
+<style>
+    /* Estilos adicionales para la tabla */
+    .table thead th {
+        color: var(--ucl-blue-dark);
+    }
+    
+    .table tbody tr {
+        transition: background-color 0.2s ease;
+    }
+
+    .table-hover tbody tr:hover {
+        background-color: rgba(0, 85, 255, 0.03); /* Un toque de azul muy sutil */
+    }
+
+    .badge {
+        font-weight: 600;
+        padding: 0.5em 0.8em;
+    }
+
+    /* Ajuste para los botones de acción */
+    .btn-group .btn {
+        font-size: 0.75rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        padding: 0.4rem 0.8rem;
+    }
+</style>

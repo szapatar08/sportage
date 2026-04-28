@@ -7,6 +7,7 @@
 
     builder.Services.AddScoped<IUserService, UserService>();
     builder.Services.AddScoped<ISpaceService, SpaceService>();
+    builder.Services.AddScoped<IReservationService, ReservationService>();
 
     builder.Services.AddDbContext<ApplicationDbContext>(options =>
         options.UseMySql(builder.Configuration.GetConnectionString("DefaultConnection"),

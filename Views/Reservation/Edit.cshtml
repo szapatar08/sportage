@@ -1,0 +1,114 @@
+@{
+    ViewData["Title"] = "Edit New Space";
+}
+@model exam.ViewModels.SpaceVm
+
+<div class="container py-4">
+    <div class="row mb-4">
+        <div class="col-md-8 mx-auto text-center">
+            <h2 class="fw-bold" style="color: var(--ucl-blue-dark);">
+                @ViewData["Title"]
+            </h2>
+            <p class="text-muted">Please fill in all fields to edit a new member in the sports system.</p>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-md-6 mx-auto">
+            <form class="needs-validation" novalidate id="registrationForm" asp-action="Edit" method="post">
+                <input type="hidden" asp-for="Id" value="@Model.Id"/>
+
+                <div class="mb-4">
+                    <label for="idDocument" class="form-label fw-bold small text-uppercase">Space Name</label>
+                    <div class="input-group has-validation">
+                        <input type="text" class="form-control border-start-0" id="idDocument" asp-for="Name" placeholder="e.g. Atanasio Girardot" value="@Model.Name" required>
+                        <div class="invalid-feedback">
+                            Please provide a valid space name.
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mb-4">
+                    <label for="fullName" class="form-label fw-bold small text-uppercase">Space Type</label>
+                    <div class="input-group has-validation">
+                        <input type="text" class="form-control border-start-0" id="fullName" asp-for="Type" placeholder="e.g. Soccer" value="@Model.Type" required>
+                        <div class="invalid-feedback">
+                            Type is required.
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mb-4">
+                    <label for="phoneNumber" class="form-label fw-bold small text-uppercase">Space Capacity</label>
+                    <div class="input-group has-validation">
+                        <input type="number" class="form-control border-start-0" id="phoneNumber" asp-for="Capacity" placeholder="e.g. 5" value="@Model.Capacity" required>
+                        <div class="invalid-feedback">
+                            A capacity is necessary.
+                        </div>
+                    </div>
+                </div>
+
+                <div class="d-grid gap-2 mt-5">
+                    <button class="btn btn-primary btn-lg fw-bold shadow-sm" type="submit">
+                        SUBMIT
+                    </button>
+                    <a asp-action="Index" class="btn btn-link text-decoration-none text-muted fw-bold small">
+                        CANCEL AND GO BACK
+                    </a>
+                </div>
+
+            </form>
+        </div>
+    </div>
+</div>
+
+<style>
+    /* Styling to match the clean neutral theme */
+    .form-control {
+        padding: 0.75rem 1rem;
+        border: 1px solid #dee2e6;
+        background-color: #ffffff;
+        color: var(--ucl-blue-dark);
+    }
+
+    .form-control:focus {
+        border-color: var(--ucl-blue-light);
+        box-shadow: 0 0 0 0.25rem rgba(0, 85, 255, 0.1);
+    }
+
+    .input-group-text {
+        color: var(--ucl-blue-light);
+        border: 1px solid #dee2e6;
+    }
+
+    .btn-primary {
+        background-color: var(--ucl-blue-medium);
+        border: none;
+        padding: 1rem;
+        letter-spacing: 1px;
+    }
+
+    .btn-primary:hover {
+        background-color: var(--ucl-blue-dark);
+        transform: translateY(-1px);
+    }
+</style>
+
+<script>
+    // Bootstrap Client-Side Validation Logic
+    (function () {
+        'use strict'
+        var forms = document.querySelectorAll('.needs-validation')
+
+        Array.prototype.slice.call(forms)
+            .forEach(function (form) {
+                form.addEventListener('submit', function (event) {
+                    if (!form.checkValidity()) {
+                        event.preventDefault()
+                        event.stopPropagation()
+                    }
+                    form.classList.add('was-validated')
+                }, false)
+            })
+    })()
+</script>

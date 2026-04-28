@@ -45,6 +45,33 @@ public class ReservationService : IReservationService
             return new ServiceResponse<List<ReservationVm>>().Error("Error during getting all Reservations, please try again");
         }
     }
+    
+    public async Task<ServiceResponse<ReservationVm>> GetReservationsById(int id)
+    {
+        try
+        {
+            var reservation = await _context.Reservations
+                .Include(x => x.User)
+                .Include(x => x.Space)
+                .FirstOrDefaultAsync(x => x.SpaceId == id);
+            
+            ReservationVm data = new ReservationVm()
+            {
+                Id = reservation.Id,
+                Date = reservation.Date,
+                StartTime = reservation.StartTime,
+                EndTime = reservation.EndTime,
+                UserName = reservation.User?.UserName,
+                SpaceName = reservation.Space?.Name,
+            };
+
+            return new ServiceResponse<ReservationVm>().Ok(data, "Reservations successfully retrieved");
+        }
+        catch (Exception)
+        {
+            return new ServiceResponse<ReservationVm>().Error("Error during getting all Reservations, please try again");
+        }
+    }
 
     public async Task<ServiceResponse<List<ReservationVm>>> GetReservationsByUser(string userId)
     {
