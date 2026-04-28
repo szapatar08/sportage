@@ -66,8 +66,8 @@ public class SpaceService : ISpaceService
     {
         try
         {
-            var duplicate = await _context.SportSpaces.FirstOrDefaultAsync(u => u.Id == space.Id);
-            if (duplicate == null)
+            var duplicate = await _context.SportSpaces.FirstOrDefaultAsync(u => u.Name == space.Name);
+            if (duplicate == null && space.Capacity > 0)
             {
                 await _context.SportSpaces.AddAsync(new SportSpace()
                 {
@@ -94,8 +94,8 @@ public class SpaceService : ISpaceService
     {
         try
         {
-            var u = await _context.SportSpaces.FirstOrDefaultAsync(e => e.Id == space.Id);
-            if (u != null)
+            var u = await _context.SportSpaces.FirstOrDefaultAsync(e => e.Id == space.Id && e.Name != space.Name);
+            if (u != null && space.Capacity > 0)
             {
                 u.Name = space.Name;
                 u.Type = space.Type;

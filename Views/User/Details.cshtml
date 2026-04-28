@@ -1,7 +1,7 @@
 @{
-    ViewData["Title"] = "User Details";
+    ViewData["Title"] = "Space Details";
 }
-@model exam.ViewModels.UserVm
+@model exam.ViewModels.SpaceVm
 
 <div class="container py-4">
     <div class="d-flex align-items-center mb-4">
@@ -23,16 +23,16 @@
         <div class="col-md-8">
             <div class="row g-3">
                 <div class="col-sm-6">
-                    <label class="text-muted small fw-bold text-uppercase">Identification Document</label>
+                    <label class="text-muted small fw-bold text-uppercase">ID</label>
                     <p class="fs-5 fw-semibold">ID-@Model.Id</p>
                 </div>
                 <div class="col-sm-6">
-                    <label class="text-muted small fw-bold text-uppercase">Email Address</label>
-                    <p class="fs-5 fw-semibold text-primary">@Model.Email</p>
+                    <label class="text-muted small fw-bold text-uppercase">Capacity</label>
+                    <p class="fs-5 fw-semibold text-primary">@Model.Capacity</p>
                 </div>
                 <div class="col-sm-6">
-                    <label class="text-muted small fw-bold text-uppercase">Phone Number</label>
-                    <p class="fs-5 fw-semibold">@Model.PhoneNumber</p>
+                    <label class="text-muted small fw-bold text-uppercase">Type</label>
+                    <p class="fs-5 fw-semibold">@Model.Type</p>
                 </div>
             </div>
 

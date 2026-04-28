@@ -6,6 +6,7 @@
     var builder = WebApplication.CreateBuilder(args);
 
     builder.Services.AddScoped<IUserService, UserService>();
+    builder.Services.AddScoped<ISpaceService, SpaceService>();
 
     builder.Services.AddDbContext<ApplicationDbContext>(options =>
         options.UseMySql(builder.Configuration.GetConnectionString("DefaultConnection"),
